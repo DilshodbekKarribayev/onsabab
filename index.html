@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sen uchun 10 ta kichik sabab ❤️</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-1: #0c0712;
+      --bg-2: #1c0c24;
+      --bg-3: #2a1026;
+      --rose: #ff5c8a;
+      --rose-soft: #ff99b8;
+      --gold: #ffd29d;
+      --glass-border: rgba(255, 225, 236, 0.28);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: #fff5f8;
+      background:
+        radial-gradient(circle at 18% 18%, rgba(255, 92, 138, 0.16) 0%, transparent 42%),
+        radial-gradient(circle at 82% 82%, rgba(255, 210, 157, 0.11) 0%, transparent 45%),
+        radial-gradient(circle at 50% 50%, rgba(114, 34, 84, 0.22) 0%, transparent 60%),
+        linear-gradient(155deg, var(--bg-1) 0%, var(--bg-2) 55%, var(--bg-3) 100%);
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .font-serif-title {
+      font-family: 'Playfair Display', serif;
+    }
+
+    /* Fullscreen Background Canvas for Bokeh, Stars & Heart Confetti */
+    #fxCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Subtle floating bokeh orbs */
+    .bokeh-orb {
+      position: fixed;
+      border-radius: 9999px;
+      filter: blur(55px);
+      opacity: 0.22;
+      pointer-events: none;
+      z-index: 0;
+      animation: drift 14s ease-in-out infinite alternate;
+    }
+    @keyframes drift {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(24px, -30px) scale(1.12); }
+    }
+
+    /* Glass Jar Container & Animations */
+    .jar-stage {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .jar-stage:hover {
+      transform: translateY(-4px) scale(1.02);
+    }
+
+    .jar-stage:active {
+      transform: scale(0.98);
+    }
+
+    .jar-shake {
+      animation: jarShake 0.55s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+    }
+
+    @keyframes jarShake {
+      0%, 100% { transform: rotate(0deg) translateY(0); }
+      18% { transform: rotate(-6deg) translateY(-4px); }
+      38% { transform: rotate(6deg) translateY(-6px); }
+      58% { transform: rotate(-4deg) translateY(-3px); }
+      78% { transform: rotate(4deg) translateY(-2px); }
+    }
+
+    /* Ambient glow behind the jar */
+    .jar-glow {
+      position: absolute;
+      width: 240px;
+      height: 270px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 92, 138, 0.32) 0%, rgba(255, 210, 157, 0.12) 45%, transparent 72%);
+      filter: blur(22px);
+      pointer-events: none;
+      transition: opacity 0.6s ease, transform 0.6s ease;
+      animation: breathe 4s ease-in-out infinite;
+    }
+
+    @keyframes breathe {
+      0%, 100% { opacity: 0.72; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.08); }
+    }
+
+    /* Paper note floating inside jar */
+    .note-bob {
+      animation: bobbing 3.6s ease-in-out infinite;
+      transform-origin: center;
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+
+    @keyframes bobbing {
+      0%, 100% { transform: translateY(0px) rotate(var(--rot, 0deg)); }
+      50% { transform: translateY(-6px) rotate(calc(var(--rot, 0deg) + 3deg)); }
+    }
+
+    .jar-heart-float {
+      animation: miniHeartFloat 3s ease-in-out infinite;
+    }
+
+    @keyframes miniHeartFloat {
+      0%, 100% { opacity: 0.45; transform: translateY(0) scale(0.95); }
+      50% { opacity: 1; transform: translateY(-8px) scale(1.12); }
+    }
+
+    /* Flying note element popped out from the jar */
+    .flying-note {
+      position: fixed;
+      z-index: 40;
+      pointer-events: none;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.65s ease;
+    }
+
+    /* Primary glowing button */
+    .btn-glow {
+      background: linear-gradient(135deg, #ff4d7d 0%, #ff7da1 55%, #ff99b8 100%);
+      box-shadow: 0 12px 32px rgba(255, 77, 125, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      transition: transform 0.2s ease, box-shadow 0.3s ease, opacity 0.3s ease;
+    }
+
+    .btn-glow:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 40px rgba(255, 77, 125, 0.58), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+    }
+
+    .btn-glow:active {
+      transform: scale(0.97);
+    }
+
+    /* Glassmorphic Modal Overlay */
+    .modal-backdrop {
+      background: rgba(10, 5, 16, 0.72);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+    }
+
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .letter-card {
+      background: linear-gradient(160deg, rgba(255, 250, 252, 0.12) 0%, rgba(255, 92, 138, 0.08) 100%);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid rgba(255, 214, 228, 0.3);
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.55),
+                  0 0 45px rgba(255, 92, 138, 0.2),
+                  inset 0 1px 0 rgba(255, 255, 255, 0.28);
+      transform: translateY(28px) scale(0.92);
+      opacity: 0;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+    }
+
+    .modal-backdrop.open .letter-card {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+    }
+
+    /* Progress badge */
+    .glass-badge {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 214, 228, 0.2);
+    }
+
+    /* Soft pulse on final button */
+    .pulse-final {
+      animation: pulseFinal 2s ease-in-out infinite;
+    }
+    @keyframes pulseFinal {
+      0%, 100% { box-shadow: 0 12px 32px rgba(255, 77, 125, 0.42); }
+      50% { box-shadow: 0 16px 46px rgba(255, 117, 157, 0.72); }
+    }
+  </style>
+</head>
+<body class="px-4 py-8 sm:py-10">
+
+  <!-- Soft background bokeh lights -->
+  <div class="bokeh-orb w-72 h-72 bg-[#ff4d7d] top-[-40px] left-[-60px]"></div>
+  <div class="bokeh-orb w-80 h-80 bg-[#ffd29d] bottom-[-70px] right-[-70px]" style="animation-delay: -5s;"></div>
+
+  <!-- Background Stars, Ambient Particles & Heart Confetti Canvas -->
+  <canvas id="fxCanvas"></canvas>
+
+  <!-- Corner Utility Buttons (Edit Name + Sound Toggle) -->
+  <div class="fixed top-4 right-4 z-30 flex items-center gap-2">
+    <button
+      id="editNameBtn"
+      type="button"
+      title="Ismni o‘zgartirish"
+      aria-label="Ismni o‘zgartirish"
+      class="glass-badge w-10 h-10 rounded-full flex items-center justify-center text-pink-100/80 hover:text-white hover:bg-white/15 transition cursor-pointer"
+    >
+      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 20h9"></path>
+        <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+      </svg>
+    </button>
+    <button
+      id="soundToggleBtn"
+      type="button"
+      title="Ovozni yoqish / o‘chirish"
+      aria-label="Ovozni yoqish / o‘chirish"
+      class="glass-badge w-10 h-10 rounded-full flex items-center justify-center text-pink-100/80 hover:text-white hover:bg-white/15 transition cursor-pointer"
+    >
+      <span id="soundIcon" class="text-base leading-none">🔊</span>
+    </button>
+  </div>
+
+  <!-- Main Content -->
+  <main class="relative z-10 w-full max-w-lg mx-auto flex flex-col items-center text-center">
+
+    <!-- Recipient Greeting (Optional Name Badge) -->
+    <div id="recipientTag" class="glass-badge inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-medium text-pink-200/90 mb-4 tracking-wide">
+      <span>💌</span>
+      <span id="recipientText">Azizam uchun</span>
+    </div>
+
+    <!-- Title & Subtitle -->
+    <h1 class="font-serif-title text-3xl sm:text-4xl md:text-[42px] font-bold leading-tight text-white drop-shadow-md">
+      Sen uchun 10 ta kichik sabab
+    </h1>
+    <p class="mt-2.5 text-sm sm:text-base text-pink-100/75 max-w-sm">
+      Bankani bosib, har bir xatni ochib ko‘r…
+    </p>
+
+    <!-- Progress Counter Badge -->
+    <div class="mt-5 flex items-center gap-3">
+      <div class="glass-badge px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold text-pink-100 flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-[#ff5c8a] animate-pulse"></span>
+        <span id="progressText">0 / 10 ochildi</span>
+      </div>
+    </div>
+
+    <!-- Interactive Glowing Glass Jar (SVG + CSS) -->
+    <div class="mt-6 mb-7 relative flex items-center justify-center">
+      <div id="jarGlow" class="jar-glow"></div>
+
+      <div id="jarStage" class="jar-stage w-[230px] sm:w-[255px] h-[275px] sm:h-[305px]" role="button" tabindex="0" aria-label="Shisha bankani bosib xat ochish">
+        <svg id="jarSvg" viewBox="0 0 240 290" class="w-full h-full drop-shadow-[0_18px_35px_rgba(0,0,0,0.48)]">
+          <defs>
+            <!-- Glass body gradient -->
+            <linearGradient id="glassBody" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="rgba(255,220,234,0.26)" />
+              <stop offset="22%" stop-color="rgba(255,255,255,0.08)" />
+              <stop offset="76%" stop-color="rgba(255,140,175,0.08)" />
+              <stop offset="100%" stop-color="rgba(255,215,230,0.24)" />
+            </linearGradient>
+            <!-- Inner warm glow -->
+            <radialGradient id="innerGlow" cx="50%" cy="62%" r="48%">
+              <stop offset="0%" stop-color="rgba(255,110,150,0.34)" />
+              <stop offset="65%" stop-color="rgba(255,205,160,0.08)" />
+              <stop offset="100%" stop-color="rgba(255,205,160,0)" />
+            </radialGradient>
+            <!-- Cork / Metallic Lid -->
+            <linearGradient id="corkGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#8b5a3c" />
+              <stop offset="35%" stop-color="#c99368" />
+              <stop offset="70%" stop-color="#b07a52" />
+              <stop offset="100%" stop-color="#76492f" />
+            </linearGradient>
+            <!-- Paper note gradient -->
+            <linearGradient id="noteGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#fff4f7" />
+              <stop offset="100%" stop-color="#ffd9e4" />
+            </linearGradient>
+            <clipPath id="jarClip">
+              <path d="M72 78 C72 68, 168 68, 168 78 L184 102 C196 120, 200 138, 200 165 L200 232 C200 258, 178 274, 120 274 C62 274, 40 258, 40 232 L40 165 C40 138, 44 120, 56 102 Z" />
+            </clipPath>
+          </defs>
+
+          <!-- Jar Rim & Cork Lid -->
+          <rect x="78" y="18" width="84" height="32" rx="9" fill="url(#corkGrad)" stroke="rgba(255,235,215,0.35)" stroke-width="1.2" />
+          <ellipse cx="120" cy="20" rx="38" ry="5" fill="#d9a67d" opacity="0.5" />
+          <!-- Ribbon / Twine around the neck -->
+          <path d="M70 60 Q120 72 170 60" stroke="#ff7aa2" stroke-width="4" fill="none" stroke-linecap="round" />
+          <path d="M72 65 Q120 77 168 65" stroke="#ffb3c6" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.85" />
+          <!-- Tiny ribbon bow -->
+          <circle cx="120" cy="69" r="4.5" fill="#ff5c8a" />
+          <path d="M118 69 Q104 59 102 72 Q110 76 118 71" fill="#ff7aa2" />
+          <path d="M122 69 Q136 59 138 72 Q130 76 122 71" fill="#ff7aa2" />
+          <path d="M119 72 Q114 84 109 92" stroke="#ff7aa2" stroke-width="2.2" fill="none" stroke-linecap="round" />
+          <path d="M121 72 Q127 84 132 91" stroke="#ff7aa2" stroke-width="2.2" fill="none" stroke-linecap="round" />
+
+          <!-- Glass Neck -->
+          <rect x="70" y="48" width="100" height="24" rx="8" fill="rgba(255,230,240,0.16)" stroke="rgba(255,230,240,0.4)" stroke-width="1.5" />
+
+          <!-- Glass Body Background -->
+          <path d="M72 78 C72 68, 168 68, 168 78 L184 102 C196 120, 200 138, 200 165 L200 232 C200 258, 178 274, 120 274 C62 274, 40 258, 40 232 L40 165 C40 138, 44 120, 56 102 Z"
+                fill="url(#glassBody)" stroke="rgba(255,226,238,0.45)" stroke-width="2" />
+
+          <!-- Inner Warm Glow -->
+          <path d="M72 78 C72 68, 168 68, 168 78 L184 102 C196 120, 200 138, 200 165 L200 232 C200 258, 178 274, 120 274 C62 274, 40 258, 40 232 L40 165 C40 138, 44 120, 56 102 Z"
+                fill="url(#innerGlow)" />
+
+          <!-- Inside Jar Layer (Clipped) -->
+          <g clip-path="url(#jarClip)" id="jarContents">
+            <!-- Soft glowing heart particles inside the jar -->
+            <circle cx="80" cy="145" r="2.2" fill="#ffd29d" class="jar-heart-float" style="animation-delay:0.2s;" />
+            <circle cx="155" cy="135" r="2" fill="#ff99b8" class="jar-heart-float" style="animation-delay:0.9s;" />
+            <circle cx="122" cy="118" r="2.5" fill="#fff1f5" class="jar-heart-float" style="animation-delay:1.5s;" />
+            <circle cx="65" cy="188" r="2" fill="#ffb3c6" class="jar-heart-float" style="animation-delay:0.6s;" />
+            <circle cx="174" cy="182" r="2.4" fill="#ffd29d" class="jar-heart-float" style="animation-delay:1.1s;" />
+            <text x="116" y="152" font-size="11" fill="#ff5c8a" class="jar-heart-float" style="animation-delay:0.4s;">♥</text>
+            <text x="86" y="176" font-size="9" fill="#ff99b8" class="jar-heart-float" style="animation-delay:1.3s;">♥</text>
+            <text x="148" y="172" font-size="10" fill="#ff7aa2" class="jar-heart-float" style="animation-delay:0.8s;">♥</text>
+
+            <!-- 10 Folded Paper Notes Layer (populated by JS) -->
+            <g id="notesGroup"></g>
+          </g>
+
+          <!-- Jar Glass Reflections / Highlights -->
+          <path d="M58 118 C50 135, 50 158, 50 220" stroke="rgba(255,255,255,0.34)" stroke-width="5" stroke-linecap="round" fill="none" />
+          <path d="M62 232 C63 238, 66 244, 72 248" stroke="rgba(255,255,255,0.28)" stroke-width="4" stroke-linecap="round" fill="none" />
+          <path d="M180 120 C186 135, 188 158, 188 214" stroke="rgba(255,220,235,0.2)" stroke-width="3.5" stroke-linecap="round" fill="none" />
+          <!-- Bottom base ellipse highlight -->
+          <ellipse cx="120" cy="260" rx="58" ry="8" fill="rgba(255,225,238,0.12)" />
+        </svg>
+      </div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="w-full max-w-xs flex flex-col items-center gap-3">
+      <button
+        id="openNoteBtn"
+        type="button"
+        class="btn-glow w-full py-3.5 px-6 rounded-2xl font-semibold text-base sm:text-lg text-white tracking-wide cursor-pointer flex items-center justify-center gap-2"
+      >
+        <span>✨</span>
+        <span id="openNoteBtnText">Xat ochish</span>
+      </button>
+
+      <!-- Final Celebratory Button (Shown when all 10 are opened) -->
+      <button
+        id="finalBtn"
+        type="button"
+        class="hidden btn-glow pulse-final w-full py-3.5 px-6 rounded-2xl font-semibold text-sm sm:text-base text-white tracking-wide cursor-pointer items-center justify-center gap-2"
+      >
+        <span>❤️ Yana bir bor kechir, endi tabassum qil</span>
+      </button>
+
+      <!-- Reset Button (Shown when all 10 are opened) -->
+      <button
+        id="resetBtn"
+        type="button"
+        class="hidden glass-badge w-full py-2.5 px-5 rounded-xl text-sm font-medium text-pink-100/90 hover:text-white hover:bg-white/15 transition cursor-pointer items-center justify-center gap-2"
+      >
+        <span>🔄 Qaytadan o‘qish</span>
+      </button>
+    </div>
+
+    <!-- Subtle footer -->
+    <p class="mt-8 text-[11px] text-pink-100/40 tracking-wide">
+      Samimiylik bilan yaratilgan • Har doim qadrlisan
+    </p>
+  </main>
+
+  <!-- Modal Overlay for Opened Letter Card -->
+  <div id="letterModal" class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="letter-card relative w-full max-w-sm rounded-[28px] p-6 sm:p-8 text-center">
+      <!-- Close X button -->
+      <button
+        id="closeModalBtn"
+        type="button"
+        aria-label="Yopish"
+        class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-pink-100/80 hover:text-white flex items-center justify-center transition cursor-pointer"
+      >
+        ✕
+      </button>
+
+      <!-- Decorative mini heart seal -->
+      <div class="w-12 h-12 mx-auto mb-4 rounded-2xl bg-[#ff5c8a]/20 border border-[#ff99b8]/40 flex items-center justify-center text-2xl shadow-[0_0_20px_rgba(255,92,138,0.3)]">
+        <span id="modalIcon">💌</span>
+      </div>
+
+      <!-- Reason Number -->
+      <div id="modalTitle" class="text-xs uppercase tracking-[0.2em] font-semibold text-[#ff99b8] mb-3">
+        1-sabab
+      </div>
+
+      <!-- Heartfelt Uzbek Message -->
+      <p id="modalMessage" class="font-serif-title text-xl sm:text-2xl leading-relaxed text-white font-medium">
+        Tabassuming butun kunimni yoritib yuboradi.
+      </p>
+
+      <!-- Modal Footer Button -->
+      <button
+        id="modalContinueBtn"
+        type="button"
+        class="btn-glow mt-7 w-full py-3 px-5 rounded-xl font-semibold text-sm text-white cursor-pointer"
+      >
+        Davom etish ❤️
+      </button>
+    </div>
+  </div>
+
+  <!-- Modal for Editing Recipient Name -->
+  <div id="nameModal" class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-4" role="dialog" aria-modal="true">
+    <div class="letter-card relative w-full max-w-xs rounded-3xl p-6 text-center">
+      <h2 class="font-serif-title text-xl font-semibold text-white mb-2">Kimga atalgan?</h2>
+      <p class="text-xs text-pink-100/70 mb-4">Ismni yozsangiz, yuqorida ko‘rinib turadi.</p>
+      <input
+        id="nameInput"
+        type="text"
+        maxlength="24"
+        placeholder="Masalan: Sevinch"
+        class="w-full px-4 py-2.5 rounded-xl bg-white/10 border border-white/25 text-white text-center text-sm focus:outline-none focus:border-[#ff99b8] mb-4"
+      />
+      <div class="flex gap-2">
+        <button id="cancelNameBtn" type="button" class="flex-1 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-medium text-pink-100 cursor-pointer">
+          Bekor qilish
+        </button>
+        <button id="saveNameBtn" type="button" class="flex-1 py-2.5 rounded-xl btn-glow text-xs font-semibold text-white cursor-pointer">
+          Saqlash
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ====== 1. Data: 10 Sincere Uzbek Messages ======
+    const reasons = [
+      "Tabassuming butun kunimni yoritib yuboradi.",
+      "Ba’zida jahl qilsam ham, baribir sensiz bo‘lmaydi.",
+      "Sening jim turib qolishing ham men uchun og‘ir.",
+      "Har bir kichik detallarga e’tibor berishing meni hayratlantiradi.",
+      "Eng qiyin kunlarimda ham seni o‘ylasam yengil tortaman.",
+      "Arazlashishga vaqtimiz kam, kel yana kulib yuraylik.",
+      "O‘zimga qaraganda sening kayfiyating menga muhimroq.",
+      "Sen bilan o‘tgan eng oddiy suhbat ham eng yaxshi xotira.",
+      "Telefonimdan o‘chirsam ham, yuragimda o‘rning o‘sha yerda.",
+      "Xafa bo‘lsang ham, kulib tursang ham — sen baribir eng yaqinimsan."
+    ];
+
+    // Predefined coordinates for the 10 folded notes resting inside the glass jar
+    const notePositions = [
+      { x: 76,  y: 238, rot: -16 },
+      { x: 118, y: 244, rot: 12 },
+      { x: 162, y: 236, rot: -10 },
+      { x: 64,  y: 210, rot: 18 },
+      { x: 104, y: 214, rot: -8 },
+      { x: 146, y: 212, rot: 14 },
+      { x: 176, y: 204, rot: -20 },
+      { x: 84,  y: 186, rot: -14 },
+      { x: 132, y: 185, rot: 10 },
+      { x: 110, y: 158, rot: -6 }
+    ];
+
+    let openedCount = 0;
+    let isAnimating = false;
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    // ====== 2. Subtle Web Audio Chime (No external files needed) ======
+    function playChime(isCelebration = false) {
+      if (!soundEnabled) return;
+      try {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+        const now = audioCtx.currentTime;
+        const notes = isCelebration ? [523.25, 659.25, 783.99, 1046.5] : [587.33, 880];
+        notes.forEach((freq, idx) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now + idx * 0.08);
+          gain.gain.setValueAtTime(0.001, now + idx * 0.08);
+          gain.gain.exponentialRampToValueAtTime(isCelebration ? 0.08 : 0.055, now + idx * 0.08 + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.08 + 0.65);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now + idx * 0.08);
+          osc.stop(now + idx * 0.08 + 0.7);
+        });
+      } catch (err) {
+        // Ignore audio errors safely
+      }
+    }
+
+    // ====== 3. Populate Folded Notes Inside the Jar ======
+    const notesGroup = document.getElementById('notesGroup');
+    function renderJarNotes() {
+      notesGroup.innerHTML = '';
+      notePositions.forEach((pos, idx) => {
+        const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+        g.setAttribute('id', `jar-note-${idx}`);
+        g.setAttribute('transform', `translate(${pos.x}, ${pos.y})`);
+
+        const inner = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+        inner.classList.add('note-bob');
+        inner.style.setProperty('--rot', `${pos.rot}deg`);
+        inner.style.animationDelay = `${(idx * 0.35).toFixed(2)}s`;
+
+        // Small folded envelope/note
+        const rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+        rect.setAttribute('x', '-15');
+        rect.setAttribute('y', '-10');
+        rect.setAttribute('width', '30');
+        rect.setAttribute('height', '20');
+        rect.setAttribute('rx', '4');
+        rect.setAttribute('fill', 'url(#noteGrad)');
+        rect.setAttribute('stroke', 'rgba(255, 130, 165, 0.55)');
+        rect.setAttribute('stroke-width', '1');
+
+        const flap = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        flap.setAttribute('d', 'M -14 -9 L 0 2 L 14 -9');
+        flap.setAttribute('fill', 'none');
+        flap.setAttribute('stroke', 'rgba(255, 92, 138, 0.55)');
+        flap.setAttribute('stroke-width', '1');
+        flap.setAttribute('stroke-linecap', 'round');
+
+        const seal = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        seal.setAttribute('cx', '0');
+        seal.setAttribute('cy', '2');
+        seal.setAttribute('r', '2.5');
+        seal.setAttribute('fill', '#ff5c8a');
+
+        inner.appendChild(rect);
+        inner.appendChild(flap);
+        inner.appendChild(seal);
+        g.appendChild(inner);
+        notesGroup.appendChild(g);
+      });
+    }
+    renderJarNotes();
+
+    // ====== 4. DOM References ======
+    const jarStage = document.getElementById('jarStage');
+    const progressText = document.getElementById('progressText');
+    const openNoteBtn = document.getElementById('openNoteBtn');
+    const finalBtn = document.getElementById('finalBtn');
+    const resetBtn = document.getElementById('resetBtn');
+
+    const letterModal = document.getElementById('letterModal');
+    const modalIcon = document.getElementById('modalIcon');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalMessage = document.getElementById('modalMessage');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+    const modalContinueBtn = document.getElementById('modalContinueBtn');
+
+    const soundToggleBtn = document.getElementById('soundToggleBtn');
+    const soundIcon = document.getElementById('soundIcon');
+
+    const editNameBtn = document.getElementById('editNameBtn');
+    const nameModal = document.getElementById('nameModal');
+    const nameInput = document.getElementById('nameInput');
+    const cancelNameBtn = document.getElementById('cancelNameBtn');
+    const saveNameBtn = document.getElementById('saveNameBtn');
+    const recipientText = document.getElementById('recipientText');
+
+    // Sound toggle
+    soundToggleBtn.addEventListener('click', () => {
+      soundEnabled = !soundEnabled;
+      soundIcon.textContent = soundEnabled ? '🔊' : '🔇';
+    });
+
+    // ====== 5. Flying Note & Opening Logic ======
+    function spawnFlyingNoteFromJar() {
+      const rect = jarStage.getBoundingClientRect();
+      const startX = rect.left + rect.width / 2;
+      const startY = rect.top + rect.height * 0.42;
+
+      const el = document.createElement('div');
+      el.className = 'flying-note text-4xl drop-shadow-[0_0_18px_rgba(255,92,138,0.85)]';
+      el.textContent = '💌';
+      el.style.left = `${startX - 18}px`;
+      el.style.top = `${startY - 18}px`;
+      el.style.opacity = '1';
+      el.style.transform = 'scale(0.6) rotate(-10deg)';
+      document.body.appendChild(el);
+
+      requestAnimationFrame(() => {
+        el.style.transform = 'translateY(-110px) scale(1.35) rotate(8deg)';
+        el.style.opacity = '0';
+      });
+
+      setTimeout(() => el.remove(), 680);
+    }
+
+    function openLetterModal(title, message, icon = '💌', isFinal = false) {
+      modalIcon.textContent = icon;
+      modalTitle.textContent = title;
+      modalMessage.textContent = message;
+      modalContinueBtn.textContent = isFinal ? 'Tabassum qildim 😊' : 'Keyingi xatga o‘tish ❤️';
+      letterModal.classList.add('open');
+    }
+
+    function closeLetterModal() {
+      letterModal.classList.remove('open');
+      if (openedCount === reasons.length) {
+        openNoteBtn.classList.add('hidden');
+        finalBtn.classList.remove('hidden');
+        finalBtn.classList.add('flex');
+        resetBtn.classList.remove('hidden');
+        resetBtn.classList.add('flex');
+      }
+    }
+
+    function triggerNextNote() {
+      if (isAnimating) return;
+
+      if (openedCount >= reasons.length) {
+        // Show final special card again
+        playChime(true);
+        spawnHeartBurst(60, width / 2, height * 0.42);
+        openLetterModal(
+          'Eng muhimi…',
+          'Yana bir bor kechir. Sening tabassuming men uchun hamma narsadan qadrli! ❤️',
+          '💖',
+          true
+        );
+        return;
+      }
+
+      isAnimating = true;
+      jarStage.classList.remove('jar-shake');
+      void jarStage.offsetWidth; // restart animation
+      jarStage.classList.add('jar-shake');
+
+      const noteIndex = openedCount;
+      const svgNote = document.getElementById(`jar-note-${noteIndex}`);
+      if (svgNote) {
+        svgNote.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
+        svgNote.style.opacity = '0';
+      }
+
+      playChime(noteIndex === reasons.length - 1);
+      spawnFlyingNoteFromJar();
+
+      const jarRect = jarStage.getBoundingClientRect();
+      spawnHeartBurst(22, jarRect.left + jarRect.width / 2, jarRect.top + jarRect.height * 0.35);
+
+      openedCount++;
+      progressText.textContent = `${openedCount} / ${reasons.length} ochildi`;
+
+      setTimeout(() => {
+        openLetterModal(
+          `${openedCount}-sabab`,
+          reasons[noteIndex],
+          openedCount === reasons.length ? '💖' : '💌',
+          openedCount === reasons.length
+        );
+        if (openedCount === reasons.length) {
+          spawnHeartBurst(80, width / 2, height * 0.38);
+          setTimeout(() => spawnHeartBurst(45, width * 0.25, height * 0.45), 250);
+          setTimeout(() => spawnHeartBurst(45, width * 0.75, height * 0.45), 400);
+        }
+        isAnimating = false;
+      }, 420);
+    }
+
+    jarStage.addEventListener('click', triggerNextNote);
+    jarStage.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        triggerNextNote();
+      }
+    });
+    openNoteBtn.addEventListener('click', triggerNextNote);
+
+    finalBtn.addEventListener('click', () => {
+      playChime(true);
+      spawnHeartBurst(85, width / 2, height * 0.4);
+      openLetterModal(
+        'Yuragimda saqlangan ❤️',
+        'Yana bir bor kechir, endi tabassum qil. Sen bilan har bir kunim chiroyliroq!',
+        '💖',
+        true
+      );
+    });
+
+    resetBtn.addEventListener('click', () => {
+      openedCount = 0;
+      progressText.textContent = `0 / ${reasons.length} ochildi`;
+      renderJarNotes();
+      openNoteBtn.classList.remove('hidden');
+      finalBtn.classList.add('hidden');
+      finalBtn.classList.remove('flex');
+      resetBtn.classList.add('hidden');
+      resetBtn.classList.remove('flex');
+      jarStage.classList.remove('jar-shake');
+      void jarStage.offsetWidth;
+      jarStage.classList.add('jar-shake');
+    });
+
+    closeModalBtn.addEventListener('click', closeLetterModal);
+    modalContinueBtn.addEventListener('click', closeLetterModal);
+    letterModal.addEventListener('click', (e) => {
+      if (e.target === letterModal) closeLetterModal();
+    });
+
+    // ====== 6. Recipient Name Editor ======
+    editNameBtn.addEventListener('click', () => {
+      const current = recipientText.textContent.replace(' uchun', '').trim();
+      nameInput.value = current === 'Azizam' ? '' : current;
+      nameModal.classList.add('open');
+      setTimeout(() => nameInput.focus(), 100);
+    });
+
+    function saveRecipientName() {
+      const val = nameInput.value.trim();
+      recipientText.textContent = val ? `${val} uchun` : 'Azizam uchun';
+      nameModal.classList.remove('open');
+    }
+
+    cancelNameBtn.addEventListener('click', () => nameModal.classList.remove('open'));
+    saveNameBtn.addEventListener('click', saveRecipientName);
+    nameInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') saveRecipientName();
+    });
+    nameModal.addEventListener('click', (e) => {
+      if (e.target === nameModal) nameModal.classList.remove('open');
+    });
+
+    // ====== 7. Canvas Twinkling Stars & Heart Confetti ======
+    const canvas = document.getElementById('fxCanvas');
+    const ctx = canvas.getContext('2d');
+    let width = (canvas.width = window.innerWidth);
+    let height = (canvas.height = window.innerHeight);
+
+    window.addEventListener('resize', () => {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    });
+
+    const stars = Array.from({ length: 65 }, () => ({
+      x: Math.random() * width,
+      y: Math.random() * height,
+      r: Math.random() * 1.6 + 0.35,
+      alpha: Math.random() * 0.55 + 0.15,
+      twinkle: Math.random() * Math.PI * 2,
+      speed: Math.random() * 0.18 + 0.04
+    }));
+
+    const confetti = [];
+    const palette = ['#ff5c8a', '#ff85a2', '#ffb3c6', '#ffd29d', '#fff0f5'];
+
+    function drawHeartShape(x, y, size, color, alpha, rotation) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(rotation);
+      ctx.globalAlpha = alpha;
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      const top = size * 0.3;
+      ctx.moveTo(0, top);
+      ctx.bezierCurveTo(0, 0, -size / 2, 0, -size / 2, top);
+      ctx.bezierCurveTo(-size / 2, (size + top) / 2, 0, (size + top) / 1.15, 0, size);
+      ctx.bezierCurveTo(0, (size + top) / 1.15, size / 2, (size + top) / 2, size / 2, top);
+      ctx.bezierCurveTo(size / 2, 0, 0, 0, 0, top);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function spawnHeartBurst(count, originX, originY) {
+      for (let i = 0; i < count; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = Math.random() * 5.2 + 1.8;
+        confetti.push({
+          x: originX + (Math.random() - 0.5) * 30,
+          y: originY + (Math.random() - 0.5) * 20,
+          vx: Math.cos(angle) * speed * (0.65 + Math.random() * 0.7),
+          vy: Math.sin(angle) * speed - (Math.random() * 3.2 + 1.6),
+          size: Math.random() * 12 + 8,
+          color: palette[Math.floor(Math.random() * palette.length)],
+          alpha: 1,
+          decay: Math.random() * 0.008 + 0.005,
+          rotation: (Math.random() - 0.5) * 0.8,
+          vRot: (Math.random() - 0.5) * 0.045,
+          isDot: Math.random() > 0.68
+        });
+      }
+    }
+
+    function animate() {
+      ctx.clearRect(0, 0, width, height);
+
+      // Draw subtle twinkling stars
+      for (const s of stars) {
+        s.twinkle += 0.025;
+        s.y -= s.speed;
+        if (s.y < -4) {
+          s.y = height + 4;
+          s.x = Math.random() * width;
+        }
+        const a = s.alpha * (0.55 + 0.45 * Math.sin(s.twinkle));
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255, 224, 236, ${a})`;
+        ctx.fill();
+      }
+
+      // Draw heart confetti
+      for (let i = confetti.length - 1; i >= 0; i--) {
+        const p = confetti[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.055;
+        p.vx *= 0.99;
+        p.rotation += p.vRot;
+        p.alpha -= p.decay;
+
+        if (p.alpha <= 0) {
+          confetti.splice(i, 1);
+          continue;
+        }
+
+        if (p.isDot) {
+          ctx.save();
+          ctx.globalAlpha = p.alpha;
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size * 0.22, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        } else {
+          drawHeartShape(p.x, p.y, p.size, p.color, p.alpha, p.rotation);
+        }
+      }
+
+      requestAnimationFrame(animate);
+    }
+
+    window.onload = function () {
+      animate();
+    };
+  </script>
+</body>
+</html>
