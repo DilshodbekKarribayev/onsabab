@@ -6,7 +6,7 @@
   <title>Sen uchun 10 ta kichik sabab ❤️</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+  <!-- Google Fonts: Playfair Display & Plus Jakartaca Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -272,7 +272,7 @@
     <div class="mt-5 flex items-center gap-3">
       <div class="glass-badge px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold text-pink-100 flex items-center gap-2">
         <span class="w-2 h-2 rounded-full bg-[#ff5c8a] animate-pulse"></span>
-        <span id="progressText">0 / 10 ochildi</span>
+        <span id="progressText">0 / 10 xat ochildi</span>
       </div>
     </div>
 
@@ -464,16 +464,16 @@
   <script>
     // ====== 1. Data: 10 Sincere Uzbek Messages ======
     const reasons = [
-      "Tabassuming butun kunimni yoritib yuboradi.",
-      "Ba’zida jahl qilsam ham, baribir sensiz bo‘lmaydi.",
-      "Sening jim turib qolishing ham men uchun og‘ir.",
-      "Har bir kichik detallarga e’tibor berishing meni hayratlantiradi.",
-      "Eng qiyin kunlarimda ham seni o‘ylasam yengil tortaman.",
-      "Arazlashishga vaqtimiz kam, kel yana kulib yuraylik.",
-      "O‘zimga qaraganda sening kayfiyating menga muhimroq.",
-      "Sen bilan o‘tgan eng oddiy suhbat ham eng yaxshi xotira.",
-      "Telefonimdan o‘chirsam ham, yuragimda o‘rning o‘sha yerda.",
-      "Xafa bo‘lsang ham, kulib tursang ham — sen baribir eng yaqinimsan."
+      "Sening soddaliking",
+      "O‘z obro‘ingga to‘g‘ri kelmaydigan ishni qilmasliging",
+      "Boshqalar bilan sher, men bilan mushukcha bo‘lib qolishing",
+      "Asabimga tegib mazza qilishing",
+      "Boshqalardan meni qizg‘anishing",
+      "Arazlab qolganingda ham juda yoqimli ko‘rinishing (lekin baribir ko‘p arazlama)",
+      "Kichkina narsalarga ham chin dildan xursand bo‘la olishing va meni ham shu bilan kuldirishing",
+      "Ko‘zingdagi samimiylik — so‘z bilan aytmasang ham, nima o‘ylayotganingni darrov bilib olishim",
+      "O‘zimga yoqmaydigan ishlarni qilsang ham, oxirida baribir yuragimni eritib yuborishing",
+      "Shunchaki borliging — barcha yaxshi-yomon kunlarimda yonimda o‘rning borligi"
     ];
 
     // Predefined coordinates for the 10 folded notes resting inside the glass jar
@@ -679,7 +679,7 @@
       spawnHeartBurst(22, jarRect.left + jarRect.width / 2, jarRect.top + jarRect.height * 0.35);
 
       openedCount++;
-      progressText.textContent = `${openedCount} / ${reasons.length} ochildi`;
+      progressText.textContent = `${openedCount} / ${reasons.length} xat ochildi`;
 
       setTimeout(() => {
         openLetterModal(
@@ -719,7 +719,7 @@
 
     resetBtn.addEventListener('click', () => {
       openedCount = 0;
-      progressText.textContent = `0 / ${reasons.length} ochildi`;
+      progressText.textContent = `0 / ${reasons.length} xat ochildi`;
       renderJarNotes();
       openNoteBtn.classList.remove('hidden');
       finalBtn.classList.add('hidden');
